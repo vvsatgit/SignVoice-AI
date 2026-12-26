@@ -1,0 +1,12 @@
+# SignVoice AI backend dependencies
+# Tested with Python 3.14.6 on Windows 11 (CPU only).
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+numpy==2.5.2
+tensorflow-cpu==2.22.1
+scikit-learn==1.10.0
+mediapipe==1.5.0
+opencv-contrib-python==5.1.0.95
+pyttsx3==2.99

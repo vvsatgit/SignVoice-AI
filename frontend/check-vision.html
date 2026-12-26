@@ -1,0 +1,18 @@
+<!doctype html><title>SignVoice local camera diagnostics</title>
+<body style="background:#17131e;color:#f3eafe;font:18px system-ui;padding:24px">
+<h1>Camera diagnostics</h1><p>No camera stream is opened.</p><pre id="status"></pre>
+<script type="module">
+import {getLandmarkers} from './src/services/mediapipe.js';
+const log=s=>document.querySelector('#status').textContent+=s+'\n';
+log('Camera API: '+!!navigator.mediaDevices?.getUserMedia);
+try {log('Permission: '+(await navigator.permissions.query({name:'camera'})).state)}catch{}
+log('Loading vision models…');
+try {
+ const models=await getLandmarkers();
+ const canvas=document.createElement('canvas');
+ for(const [name,model] of Object.entries(models)){
+  model.detectForVideo(canvas,performance.now());
+  log(name+' ready');
+ }
+}catch(e){log('Vision failure: '+e);console.error(e)}
+</script>
